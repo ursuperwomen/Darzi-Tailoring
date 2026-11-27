@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darzi (दर्ज़ी) — Easy Login &amp; Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5754777905b86d14===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FFFDF7',
+        'on-surface': '#1E1B4B',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#1E1B4B',
+        'surface-container-low': '#FEFCF6',
+        'on-surface-container-low': '#1E1B4B',
+        'surface-variant': '#F2F1EB',
+        'on-surface-variant': '#474743',
+        'outline': '#C8C6C1',
+        'outline-variant': '#E4E2DD',
+        'primary': '#E11D48',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDEC',
+        'on-primary-container': '#68001A',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFEEDE',
+        'on-secondary-container': '#472A00',
+        'tertiary': '#059669',
+        'on-tertiary': '#1C1C1C',
+        'tertiary-container': '#BEFFDC',
+        'on-tertiary-container': '#003825',
+        'plum-container': '#F3E8FF',
+        'on-plum-container': '#1E1B4B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-gutter-xl gap-gutter-lg relative overflow-hidden">
+
+    <!-- Soft festive corner accents -->
+    <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-secondary-container opacity-70"></div>
+    <div class="pointer-events-none absolute -bottom-12 -left-10 w-40 h-40 rounded-full bg-primary-container opacity-70"></div>
+
+    <!-- Top Hero -->
+    <header class="relative z-10 flex flex-col items-center text-center gap-gutter-sm pt-gutter-xs">
+      <div class="w-full max-w-[260px] rounded-3xl overflow-hidden border-2 border-secondary-container shadow-md bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkKc4tBFM7oIK1CoHWgMDhjgChuXNXrg-_qH30xDrs-oWMI4rX2kuJpG2vST8KfzK9QSQiVEYNMcezh00KP_hnpLisJIUzTPoRaK594JJlCmogkHNcrxlujWe56TO7K44IFfXEgD4KOxCO8RpUGCvOlvwjPoFVE37-NW4hG4_AKxaYU7qmQghAzLD3YBEGjOGVDHfaX159uk3uFl4RUY4ZHOFNDvn86KHBUdUNEWiNhCL_6EOX" alt="Friendly Indian master tailor with measuring tape, marigold flowers, and colorful silk threads" class="w-full h-44 object-cover" data-stitch-original-src="ada1fcb7818d7a0e===../../images/hero_tailor.jpg">
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs mt-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-primary tracking-tight text-balance" data-design-text-token="display-lg-mobile">
+          Darzi • दर्ज़ी
+        </h1>
+        <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+          Doorstep tailoring you can trust
+        </p>
+      </div>
+    </header>
+
+    <!-- Single Clean White Login Card -->
+    <main class="relative z-10 flex flex-col gap-gutter-lg">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container rounded-3xl p-gutter-lg border border-outline-variant shadow-lg flex flex-col gap-gutter-lg">
+        <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+          <!-- Input 1: Your Name -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-sm w-full">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Your Name
+            </span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-4 text-primary text-headline-md" aria-hidden="true">person</span>
+              <input type="text" placeholder="e.g., Sunita Ji" class="min-h-[56px] w-full rounded-md border-2 border-outline bg-surface-container pl-12 pr-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-4 focus:ring-primary-container focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Input 2: Mobile Number -->
+          <label data-component-id="input-field-tel" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-sm w-full">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Mobile Number
+            </span>
+            <div class="relative flex items-center">
+              <span class="absolute left-4 font-mono text-mono-md text-primary pr-gutter-sm border-r border-outline-variant tabular-nums" data-design-text-token="mono-md">
+                +91
+              </span>
+              <input type="tel" inputmode="numeric" maxlength="10" placeholder="98290 12345" class="min-h-[56px] w-full rounded-md border-2 border-outline bg-surface-container pl-20 pr-gutter-md font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary focus:ring-4 focus:ring-primary-container focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Full-width 60px Rani Pink Pill CTA -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[60px] w-full px-gutter-md py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-md hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary whitespace-nowrap">
+            <span data-design-text-token="label-lg">Continue</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </article>
+    </main>
+
+    <!-- Bottom Trust Strip -->
+    <footer class="relative z-10 flex flex-wrap items-center justify-center gap-gutter-sm pb-gutter-xs">
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm border border-tertiary">
+        <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="label-sm">Safe Home Visit</span>
+      </span>
+
+      <span data-component-id="badge-price" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm border border-secondary tabular-nums">
+        <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">currency_rupee</span>
+        <span data-design-text-token="label-sm">From ₹200</span>
+      </span>
+
+      <span data-component-id="badge-pickup" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary-container text-on-primary-container font-label text-label-sm border border-primary">
+        <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span>
+        <span data-design-text-token="label-sm">Free Pickup</span>
+      </span>
+    </footer>
+
+  </div>
+
+
+</body></html>

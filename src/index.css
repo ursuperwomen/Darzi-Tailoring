@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #FFFDF7;
+  --color-on-surface: #1E1B4B;
+  --color-surface-container: #FFFFFF;
+  --color-on-surface-container: #1E1B4B;
+  --color-surface-container-low: #FEFCF6;
+  --color-on-surface-container-low: #1E1B4B;
+  --color-surface-variant: #F2F1EB;
+  --color-on-surface-variant: #474743;
+  --color-outline: #C8C6C1;
+  --color-outline-variant: #E4E2DD;
+  --color-primary: #E11D48;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #FFEDEC;
+  --color-on-primary-container: #68001A;
+  --color-secondary: #F59E0B;
+  --color-on-secondary: #2A1700;
+  --color-secondary-container: #FFEEDE;
+  --color-on-secondary-container: #472A00;
+  --color-tertiary: #059669;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #BEFFDC;
+  --color-on-tertiary-container: #003825;
+  --color-plum-container: #F3E8FF;
+  --color-on-plum-container: #1E1B4B;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Boogaloo", sans-serif;
+  --font-headline: "Boogaloo", sans-serif;
+  --font-title: "Capriola", sans-serif;
+  --font-body: "Capriola", sans-serif;
+  --font-label: "Capriola", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 20px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

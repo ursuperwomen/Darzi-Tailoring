@@ -1,0 +1,8 @@
+{
+  "name": "Darzi (दर्ज़ी) — Doorstep Tailoring",
+  "description": "Verified lady darzis arrive at your home with a portable electric sewing machine and full kit to stitch and fit your clothes in a single visit.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
